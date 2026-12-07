@@ -454,6 +454,7 @@ resource "aws_iam_policy" "msk_superuser_admin" {
   policy      = data.aws_iam_policy_document.msk_superuser_admin[0].json
 }
 
+
 module "kafka_superuser_irsa" {
   count   = var.msk_superuser_irsa ? 1 : 0
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
