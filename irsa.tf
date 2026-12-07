@@ -462,11 +462,12 @@ module "kafka_superuser_irsa" {
 
   name = "${local.msk_name}-msk-su"
 
+  trust_condition_test = "StringLike"
+
   oidc_providers = {
     main = {
       provider_arn               = module.eks[0].oidc_provider_arn
       namespace_service_accounts = ["*:*"]
-      trust_condition_test       = "StringLike"
     }
   }
 
