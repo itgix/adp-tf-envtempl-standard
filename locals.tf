@@ -44,7 +44,8 @@ locals {
   # compact function will remove null elements from list to not interfere with jsonencode afterwards
   secrets_kms_key_arns = compact([
     length(module.rds_maindb) > 0 ? module.rds_maindb[0].rds_credentials_kms_key_arn : null,
-    length(module.elasticache) > 0 ? module.elasticache[0].redis_secret_kms_key_arn : null
+    length(module.elasticache) > 0 ? module.elasticache[0].redis_secret_kms_key_arn : null,
+    length(aws_kms_key.msk_scram_secrets_kms_key) > 0 ? aws_kms_key.msk_scram_secrets_kms_key[0].arn : null
   ])
 
   karpenter_queue_name           = "queue-${var.region}-${var.environment}-karpenter"
