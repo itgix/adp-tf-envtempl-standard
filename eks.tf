@@ -1,5 +1,5 @@
 module "eks" {
-  source = "git::https://github.com/itgix/tf-module-eks.git?ref=v1.3.6"
+  source = "git::https://github.com/itgix/tf-module-eks.git?ref=v1.3.7"
   count  = var.provision_eks ? 1 : 0
 
   providers = {
@@ -29,11 +29,12 @@ module "eks" {
   control_plane_subnet_ids = var.provision_vpc ? module.common_vpc[0].public_subnets : var.vpc_public_subnet_ids
 
 
-  eks_ami_type       = var.eks_ami_type
-  eks_disk_size      = var.eks_disk_size
-  eks_instance_types = var.eks_instance_types
-  eks_volume_type    = var.eks_volume_type
-  eks_volume_iops    = var.eks_volume_iops
+  eks_ami_type           = var.eks_ami_type
+  eks_disk_size          = var.eks_disk_size
+  eks_instance_types     = var.eks_instance_types
+  eks_volume_type        = var.eks_volume_type
+  eks_volume_iops        = var.eks_volume_iops
+  eks_volume_device_name = var.eks_volume_device_name
 
   eks_ng_min_size      = var.eks_ng_min_size
   eks_ng_max_size      = var.eks_ng_max_size
