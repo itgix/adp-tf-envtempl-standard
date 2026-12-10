@@ -166,7 +166,7 @@ variable "provision_eks" {
 variable "eks_cluster_version" {
   type        = string
   description = "Desired Kubernetes cluster version"
-  default     = "1.36"
+  default     = "1.37"
 }
 
 variable "cluster_endpoint_public_access_cidrs" {
@@ -193,10 +193,10 @@ variable "addons_versions" {
   })
 
   default = {
-    kube_proxy = "v1.36.0-eksbuild.58"
+    kube_proxy = "v1.37.0-eksbuild.39"
     vpc_cni    = "v1.23.2-eksbuild.8"
-    coredns    = "v1.14.7-eksbuild.22"
-    ebs_csi    = "v1.67.2-eksbuild.1"
+    coredns    = "v1.14.7-eksbuild.35"
+    ebs_csi    = "v1.69.0-eksbuild.1"
   }
 }
 
