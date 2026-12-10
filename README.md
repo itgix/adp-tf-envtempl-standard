@@ -66,7 +66,7 @@ The database tier has a separate flag, `force_database_subnet_resize`, because r
 | <a name="module_custom_secrets_password_module"></a> [custom\_secrets\_password\_module](#module\_custom\_secrets\_password\_module) | git@github.com:itgix/tf-module-awssm-passgen.git | v1.0.0 |
 | <a name="module_dynamodb"></a> [dynamodb](#module\_dynamodb) | git@github.com:itgix/tf-module-dynamodb.git | n/a |
 | <a name="module_ecr"></a> [ecr](#module\_ecr) | git::git@github.com:itgix/tf-module-ecr.git | v1.0.0 |
-| <a name="module_eks"></a> [eks](#module\_eks) | git::https://github.com/itgix/tf-module-eks.git | v1.3.4 |
+| <a name="module_eks"></a> [eks](#module\_eks) | git::https://github.com/itgix/tf-module-eks.git | v1.3.7 |
 | <a name="module_elasticache"></a> [elasticache](#module\_elasticache) | git::git@github.com:itgix/tf-module-redis.git | v1.0.0 |
 | <a name="module_global_dynamodb"></a> [global\_dynamodb](#module\_global\_dynamodb) | git@github.com:itgix/tf-module-dynamodb.git | n/a |
 | <a name="module_irsa_fluentbit_cloudwatch"></a> [irsa\_fluentbit\_cloudwatch](#module\_irsa\_fluentbit\_cloudwatch) | terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts-eks | 5.34.0 |
@@ -143,6 +143,7 @@ The database tier has a separate flag, `force_database_subnet_resize`, because r
 | <a name="input_eks_ng_desired_size"></a> [eks\_ng\_desired\_size](#input\_eks\_ng\_desired\_size) | Desired number of the worker nodes in the node group | `number` | `2` | no |
 | <a name="input_eks_ng_max_size"></a> [eks\_ng\_max\_size](#input\_eks\_ng\_max\_size) | Maximum number of the worker nodes in the node group | `number` | `5` | no |
 | <a name="input_eks_ng_min_size"></a> [eks\_ng\_min\_size](#input\_eks\_ng\_min\_size) | Minimum number of the worker nodes in the node group | `number` | `2` | no |
+| <a name="input_eks_volume_device_name"></a> [eks\_volume\_device\_name](#input\_eks\_volume\_device\_name) | Device name of the node volume sized by eks\_disk\_size; "/dev/xvda" is the root/OS volume, set "/dev/xvdb" on Bottlerocket to size the data volume that holds images and ephemeral storage | `string` | `"/dev/xvda"` | no |
 | <a name="input_eks_volume_iops"></a> [eks\_volume\_iops](#input\_eks\_volume\_iops) | Number of IOPs on the root EBS volumes | `number` | `3000` | no |
 | <a name="input_eks_volume_type"></a> [eks\_volume\_type](#input\_eks\_volume\_type) | Type of the root EBS volume attached to the EKS worker nodes | `string` | `"gp3"` | no |
 | <a name="input_enable_karpenter"></a> [enable\_karpenter](#input\_enable\_karpenter) | n/a | `bool` | `false` | no |

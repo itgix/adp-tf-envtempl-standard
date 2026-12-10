@@ -304,6 +304,12 @@ variable "eks_disk_size" {
   default     = 50
 }
 
+variable "eks_volume_device_name" {
+  description = "Device name of the node volume sized by eks_disk_size; \"/dev/xvda\" is the root/OS volume, set \"/dev/xvdb\" on Bottlerocket to size the data volume that holds images and ephemeral storage"
+  type        = string
+  default     = "/dev/xvda"
+}
+
 variable "eks_instance_types" {
   description = "EC2 instance types for the EKS worker nodes"
   type        = list(string)
